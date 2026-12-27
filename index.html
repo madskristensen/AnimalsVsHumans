@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162820">
+  <title>Animals vs Humans</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">THE WILD SIDE &bull; A 2D ARCADE ADVENTURE</p>
+      <h1>Animals <span>vs</span> Humans</h1>
+      <p>Pick a side. Cross the wilds. Level up.</p>
+    </header>
+    <section id="lobby" class="panel" aria-label="Game setup">
+      <p id="progress"></p>
+      <form id="setup">
+        <label>Play as <select id="side"><option value="animal">Animal</option><option value="human">Human</option></select></label>
+        <label>Starting habitat <select id="habitat"><option value="land">Land</option><option value="sky">Sky</option><option value="ocean">Ocean</option></select></label>
+        <div class="actions"><button type="submit">Start adventure</button><button type="button" id="duel">Local duel</button></div>
+      </form>
+      <p>Adventure saves XP on this device. In a local duel, two players share the screen, and neither earns XP.</p>
+    </section>
+    <section id="match" class="panel" aria-label="Arena" hidden>
+      <div class="arena-header"><strong id="location"></strong><div class="actions"><button id="pause" type="button">Pause</button><button id="leave" type="button">Back to menu</button></div></div>
+      <div id="hud"></div>
+      <div class="arena">
+        <canvas id="world" width="960" height="420" aria-label="Side-scrolling game arena">This game needs a browser that supports canvas.</canvas>
+        <p id="announcement" role="status" hidden></p>
+      </div>
+      <div id="controls" aria-label="On-screen game controls"></div>
+      <button type="button" id="next" hidden>Continue</button>
+      <p id="keys"></p>
+    </section>
+    <footer>
+      <p id="storage-notice" role="status" hidden></p>
+      <p id="offline" role="status">Checking offline availability&hellip;</p>
+      <button type="button" id="install" hidden>Install game</button>
+    </footer>
+  </main>
+</body>
+</html>
