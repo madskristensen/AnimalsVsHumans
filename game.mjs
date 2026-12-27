@@ -54,6 +54,7 @@ const cleared = new Set();
 let wallet = { coins: 0, mythics: {} };
 let legacyXp = 0;
 let match;
+let updatePending = false;
 let muted = false;
 let stickPointer;
 let steerX = 0;
@@ -1344,11 +1345,69 @@ updateProgress();
 requestAnimationFrame(frame);
 
 if ('serviceWorker' in navigator) {
+  let hadController = Boolean(navigator.serviceWorker.controller);
+  let acceptingUpdate = false;
+  let registration;
   const ready = () => {
-    if (navigator.serviceWorker.controller) show('offline', 'Ready to play offline on this device.');
+    if (navigator.serviceWorker.controller) {
+      hadController = true;
+      show('offline', 'Ready to play offline on this device.');
+    }
   };
-  navigator.serviceWorker.addEventListener('controllerchange', ready);
-  navigator.serviceWorker.register('./sw.js').then(ready).catch(error => {
+  const promptForUpdate = () => {
+    if (updatePending) return;
+    updatePending = true;
+    $('update-prompt').hidden = false;
+    show('update-notice', 'A game update is ready. Return to Menu to update.');
+  };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) {
+      if (acceptingUpdate) {
+        window.location.reload();
+      } else {
+        promptForUpdate();
+      }
+    } else {
+      hadController = true;
+      ready();
+    }
+  });
+  $('update-game').addEventListener('click', () => {
+    if (!registration?.waiting) {
+      window.location.reload();
+      return;
+    }
+    acceptingUpdate = true;
+    registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+    $('update-status').textContent = 'Updating game…';
+    window.setTimeout(() => {
+      if (acceptingUpdate) {
+        acceptingUpdate = false;
+        $('update-status').textContent = 'Update did not finish. Please try again.';
+      }
+    }, 10000);
+  });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(workerRegistration => {
+    registration = workerRegistration;
+    ready();
+    const watchInstallation = () => {
+      const installing = registration.installing;
+      if (!installing) return;
+      installing.addEventListener('statechange', () => {
+        if (installing.state === 'installed' && navigator.serviceWorker.controller) promptForUpdate();
+      });
+    };
+    registration.addEventListener('updatefound', watchInstallation);
+    watchInstallation();
+    if (registration.waiting && navigator.serviceWorker.controller) promptForUpdate();
+    const checkForUpdates = () => {
+      if (!navigator.onLine) return;
+      registration.update().catch(error => console.warn('Could not check for game updates.', error));
+    };
+    window.addEventListener('online', checkForUpdates);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdates(); });
+    checkForUpdates();
+  }).catch(error => {
     console.warn('Offline setup failed.', error);
     show('offline', 'Offline setup failed. Open the game over HTTPS or localhost and try again.');
   });

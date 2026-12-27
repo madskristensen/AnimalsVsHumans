@@ -1,5 +1,6 @@
 const prefix = `animals-vs-humans:${self.registration.scope}:`;
-const version = `${prefix}34`;
+const release = 'local';
+const version = `${prefix}${release}`;
 const assets = ['./', './index.html', './style.css', './game.mjs', './rules.mjs', './sound.mjs',
   './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './title-arena.svg', './fighters.svg', './rides.svg',
   './sky-arena.svg', './gear-icons.svg'];
@@ -9,7 +10,14 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(version);
     await cache.addAll(assets.map(path => new Request(path, { cache: 'reload' })));
+    const keys = await caches.keys();
+    const legacy = keys.some(key => key.startsWith(prefix) && /^\d+$/.test(key.slice(prefix.length)));
+    if (!self.registration.active || legacy) await self.skipWaiting();
   })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', event => {

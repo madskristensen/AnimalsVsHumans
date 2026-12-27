@@ -12,6 +12,7 @@
 body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 55% 0, #253952, #101824 38rem); }
 main { padding: clamp(.65rem, 2.5vw, 2rem); }
 p { margin: .55rem 0; }
+#update-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; padding: .6rem .8rem; border: 1px solid var(--gold); border-radius: .8rem; background: #293b45; }
 .eyebrow { color: var(--gold); font-weight: 850; letter-spacing: .16em; font-size: .7rem; text-transform: uppercase; }
 .hero {
   position: relative;

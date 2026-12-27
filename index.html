@@ -14,6 +14,10 @@
 <body>
   <main>
     <section id="lobby" aria-labelledby="title">
+      <div id="update-prompt" hidden>
+        <p id="update-status" role="status">A new version is ready to play.</p>
+        <button type="button" id="update-game">Update game</button>
+      </div>
       <header class="hero">
         <img class="hero-art" src="./title-arena.svg" alt="" width="1000" height="520">
         <div class="hero-copy">
@@ -126,6 +130,7 @@
       <div class="arena-notices">
         <p id="objective">Move right to find your rival. Get close to attack, and jump when they flash gold.</p>
         <p id="next-item" hidden></p>
+        <p id="update-notice" role="status" hidden></p>
       </div>
       <div id="hud"></div>
       <div class="battlefield">
