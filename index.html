@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#162820">
+  <meta name="theme-color" content="#101824">
   <title>Animals vs Humans</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -13,31 +13,145 @@
 </head>
 <body>
   <main>
-    <header>
-      <p class="eyebrow">THE WILD SIDE &bull; A 2D ARCADE ADVENTURE</p>
-      <h1>Animals <span>vs</span> Humans</h1>
-      <p>Pick a side. Cross the wilds. Level up.</p>
-    </header>
-    <section id="lobby" class="panel" aria-label="Game setup">
-      <p id="progress"></p>
-      <form id="setup">
-        <label>Play as <select id="side"><option value="animal">Animal</option><option value="human">Human</option></select></label>
-        <label>Starting habitat <select id="habitat"><option value="land">Land</option><option value="sky">Sky</option><option value="ocean">Ocean</option></select></label>
-        <div class="actions"><button type="submit">Start adventure</button><button type="button" id="duel">Local duel</button></div>
+    <section id="lobby" aria-labelledby="title">
+      <header class="hero">
+        <img class="hero-art" src="./title-arena.svg" alt="" width="1000" height="520">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">&#9670;</span> Single-player arcade adventure</p>
+          <h1 id="title">Animals <span class="title-line"><span class="versus">vs</span> Humans</span></h1>
+          <p class="hero-summary">Battle computer rivals across land, sky, and sea. Win to unlock new animals and gear.</p>
+        </div>
+      </header>
+      <form id="setup" class="launchpad" aria-label="Set up your game">
+        <div class="setup-row">
+          <fieldset>
+            <legend><span class="step" aria-hidden="true">01</span> Pick your side</legend>
+            <div class="choices sides">
+              <label class="choice">
+                <input type="radio" name="side" value="animal" checked>
+                <span class="tile side-tile">
+                  <svg class="side-icon" viewBox="0 0 32 32" aria-hidden="true" fill="#c4e98e"><path d="M16 15c4 0 6 4 9 6 4 3 1 8-3 7-3-1-4-1-6-1s-3 0-6 1c-4 1-7-4-3-7 3-2 5-6 9-6z"/><ellipse cx="5" cy="13" rx="3" ry="4" transform="rotate(-25 5 13)"/><ellipse cx="12" cy="8" rx="3" ry="4"/><ellipse cx="20" cy="8" rx="3" ry="4"/><ellipse cx="27" cy="13" rx="3" ry="4" transform="rotate(25 27 13)"/></svg>
+                  <strong>Animal</strong>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="side" value="human">
+                <span class="tile side-tile">
+                  <svg class="side-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#ffd080" stroke-width="2.4"><circle cx="16" cy="16" r="12"/><path fill="#ffd080" stroke-linejoin="round" d="m21 10-2.5 8.5L11 22l2.5-8.5z"/></svg>
+                  <strong>Human</strong>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="step" aria-hidden="true">02</span> Pick a habitat</legend>
+            <div class="choices habitats">
+              <label class="choice land">
+                <input type="radio" name="habitat" value="land" aria-labelledby="land-name" aria-describedby="land-progress" checked>
+                <span class="tile habitat-tile"><svg viewBox="0 0 48 28" aria-hidden="true"><path fill="#e2dc83" d="M40 2a6 6 0 1 0 0 12 6 6 0 1 0 0-12"/><path fill="#a2cf81" d="M4 26l11-18 8 13L33 9l13 17z"/><path fill="#e4f0b3" d="m15 8 5 8-5-2-5 2zm18 1 5 7-5-2-5 2z"/></svg><strong id="land-name">Land</strong><small id="land-progress"></small></span>
+              </label>
+              <label class="choice sky">
+                <input type="radio" name="habitat" value="sky" aria-labelledby="sky-name" aria-describedby="sky-progress">
+                <span class="tile habitat-tile"><svg viewBox="0 0 48 28" aria-hidden="true"><path fill="#bbdef7" d="M8 25a6 6 0 1 1 2-12 9 9 0 0 1 17 2 5 5 0 1 1 2 10z"/><path fill="none" stroke="#f4d9a6" stroke-width="2" stroke-linecap="round" d="M29 7q6-4 9 1 4-5 9-4"/></svg><strong id="sky-name">Sky</strong><small id="sky-progress"></small></span>
+              </label>
+              <label class="choice ocean">
+                <input type="radio" name="habitat" value="ocean" aria-labelledby="ocean-name" aria-describedby="ocean-progress">
+                <span class="tile habitat-tile"><svg viewBox="0 0 48 28" aria-hidden="true"><path fill="#a0e0de" d="M3 25v-8c10 0 15-4 20-10s14-5 19 1c-7-2-11 2-9 7 2 5 8 4 13 3v7z"/><path fill="#e3fff0" d="M16 15c2-3 4-5 7-8 5-6 14-5 19 1-8-3-14 2-15 6-4-2-7-1-11 1"/></svg><strong id="ocean-name">Ocean</strong><small id="ocean-progress"></small></span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="launch-row">
+          <p class="play-tip" id="play-tip">Play with arrow keys or the on-screen thumbstick.</p>
+          <button type="button" id="training">Practice &amp; Tutorial</button>
+          <button type="submit" id="play"><span id="play-label">Start Adventure</span><span aria-hidden="true">&#9654;</span></button>
+        </div>
+        <p class="play-tip" id="legacy-notice" role="status" hidden></p>
+        <p id="art-notice" role="status" hidden></p>
+        <section id="mythic-shop" aria-labelledby="mythic-shop-title">
+          <h2 id="mythic-shop-title" class="eyebrow">Mythic shop</h2>
+          <p><strong id="coin-balance"></strong> · Win 15 coins, lose up to 10. Earn 50 bonus coins every 10 habitat levels. No real money.</p>
+          <div id="mythic-creatures">
+          <p class="play-tip">Animal mythics have at least 250 health, at least 100 damage, and 2× speed stat!</p>
+          <div class="mythic-cards">
+            <article class="mythic-card tile" data-side="animal" data-habitat="land">
+              <canvas width="144" height="110" aria-hidden="true"></canvas>
+              <strong>Unicorn · Land</strong><span class="mythic-status" role="status"></span>
+              <button type="button" data-mythic="land" aria-describedby="coin-balance"></button>
+            </article>
+            <article class="mythic-card tile" data-side="animal" data-habitat="sky">
+              <canvas width="144" height="110" aria-hidden="true"></canvas>
+              <strong>Dragon · Sky</strong><span class="mythic-status" role="status"></span>
+              <button type="button" data-mythic="sky" aria-describedby="coin-balance"></button>
+            </article>
+            <article class="mythic-card tile" data-side="animal" data-habitat="ocean">
+              <canvas width="144" height="110" aria-hidden="true"></canvas>
+              <strong>Kraken · Ocean</strong><span class="mythic-status" role="status"></span>
+              <button type="button" data-mythic="ocean" aria-describedby="coin-balance"></button>
+            </article>
+          </div>
+          </div>
+          <div id="mythic-items" hidden>
+            <p class="play-tip">Human mythic items deal 210 damage, recharge fast, and use less stamina! Press E or tap the item button.</p>
+            <div class="mythic-cards">
+              <article class="mythic-card tile" data-side="human" data-habitat="land">
+                <canvas width="144" height="110" aria-hidden="true"></canvas>
+                <strong>Meteor hammer · Land</strong><span class="mythic-status" role="status"></span>
+                <button type="button" data-mythic="land" aria-describedby="coin-balance"></button>
+              </article>
+              <article class="mythic-card tile" data-side="human" data-habitat="sky">
+                <canvas width="144" height="110" aria-hidden="true"></canvas>
+                <strong>Storm blaster · Sky</strong><span class="mythic-status" role="status"></span>
+                <button type="button" data-mythic="sky" aria-describedby="coin-balance"></button>
+              </article>
+              <article class="mythic-card tile" data-side="human" data-habitat="ocean">
+                <canvas width="144" height="110" aria-hidden="true"></canvas>
+                <strong>Tidal trident · Ocean</strong><span class="mythic-status" role="status"></span>
+                <button type="button" data-mythic="ocean" aria-describedby="coin-balance"></button>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section id="gear-roadmap" aria-labelledby="gear-roadmap-title" hidden>
+          <h2 id="gear-roadmap-title" class="eyebrow">Human item unlocks</h2>
+          <ol id="gear-milestones" role="list"></ol>
+        </section>
       </form>
-      <p>Adventure saves XP on this device. In a local duel, two players share the screen, and neither earns XP.</p>
+      <noscript>Turn on JavaScript in your browser to play.</noscript>
     </section>
-    <section id="match" class="panel" aria-label="Arena" hidden>
-      <div class="arena-header"><strong id="location"></strong><div class="actions"><button id="pause" type="button">Pause</button><button id="leave" type="button">Back to menu</button></div></div>
-      <div id="hud"></div>
-      <div class="arena">
-        <canvas id="world" width="960" height="420" aria-label="Side-scrolling game arena">This game needs a browser that supports canvas.</canvas>
-        <p id="announcement" role="status" hidden></p>
+    <section id="match" aria-labelledby="match-title" hidden>
+      <div class="arena"><canvas id="world" width="960" height="420" aria-label="Side-scrolling game arena">This game needs a browser that supports canvas.</canvas></div>
+      <div class="arena-header"><div><p class="eyebrow" id="match-title"></p><strong id="location"></strong></div><div class="actions"><button id="sound" type="button" aria-pressed="true" hidden>Sound<span id="sound-state" aria-hidden="true">: On</span></button><button id="pause" type="button">Pause</button><button id="leave" type="button">Menu</button></div></div>
+      <p id="screen-notice" role="status" hidden></p>
+      <div class="arena-notices">
+        <p id="objective">Move right to find your rival. Get close to attack, and jump when they flash gold.</p>
+        <p id="next-item" hidden></p>
       </div>
-      <div id="controls" aria-label="On-screen game controls"></div>
+      <div id="hud"></div>
+      <div class="battlefield">
+        <p id="announcement" role="status" hidden></p>
+        <div class="control-deck">
+          <div class="stick-area" aria-hidden="true">
+            <div id="move-stick"><span id="stick-knob"></span></div>
+            <span class="stick-label">Move</span>
+          </div>
+          <div id="controls" role="group" aria-label="On-screen action buttons"></div>
+        </div>
+      </div>
       <button type="button" id="next" hidden>Continue</button>
-      <p id="keys"></p>
+      <div class="game-guide" aria-label="Keyboard and touch controls">
+        <span><kbd>Arrow keys</kbd> or <kbd>WASD</kbd> Move</span>
+        <span><kbd>F</kbd> Attack</span>
+        <span><kbd>Space</kbd> Jump</span>
+        <span><kbd>Shift</kbd> Boost</span>
+        <span id="gear-key" hidden><kbd>E</kbd> <span id="gear-name"></span></span>
+        <span class="touch-help">Touch: drag the left stick to move. Tap Attack when close, or Jump to dodge.</span>
+      </div>
     </section>
+    <img id="sprites" src="./fighters.svg" alt="" width="1152" height="330" hidden>
+    <img id="rides" src="./rides.svg" alt="" width="576" height="330" hidden>
+    <img id="sky-art" src="./sky-arena.svg" alt="" width="1000" height="520" hidden>
+  <img id="gear-art" src="./gear-icons.svg" alt="" width="288" height="96" hidden>
     <footer>
       <p id="storage-notice" role="status" hidden></p>
       <p id="offline" role="status">Checking offline availability&hellip;</p>
